@@ -42,9 +42,12 @@ The proxy has to be on for the Worker route in the next step to fire.
 
 ## 3. The antiSMASH tool under `/antismashtableconverter/`
 
-Import [antismashtablewrite](https://github.com/robertsamples/antismashtablewrite) as its own
-Vercel project. This one is **not** a framework app — it is a static `public/` directory plus
-one serverless function:
+The tool is its own Vercel project, deployed at
+`antismashtableconverter.robertsamples.com`, and this site **rewrites** the path onto it. No
+Cloudflare Worker is involved, and the record does not need to be proxied.
+
+Import [antismashtablewrite](https://github.com/robertsamples/antismashtablewrite) as a
+separate Vercel project:
 
 | Setting | Value |
 | --- | --- |
@@ -55,11 +58,7 @@ one serverless function:
 | Install Command | default — `npm install` |
 
 `api/table.js` is picked up as a serverless function automatically because it sits in `/api`
-at the project root; that happens regardless of the output directory. So `public/index.html`
-is served at `/` and the handler at `/api/table`, which is what the page's relative form
-action expects.
-
-Set one environment variable:
+at the project root, regardless of the output directory. Set one environment variable:
 
 ```
 ANTISMASH_ALLOWED_HOSTS=antismash.secondarymetabolites.org
@@ -67,14 +66,36 @@ ANTISMASH_ALLOWED_HOSTS=antismash.secondarymetabolites.org
 
 Without it the endpoint will fetch arbitrary public URLs on behalf of callers.
 
-That repo's `vercel.json` raises the function's `maxDuration` to 60 s, which is valid config —
-but if the deploy is rejected over the duration limit, that is a plan/Fluid-compute setting,
-not a config error.
+### How the path mounting works
 
-Then follow its README to publish the Worker in `cloudflare/worker.js` with `UPSTREAM` set to
-this project's production URL and the route `robertsamples.com/antismashtableconverter*`.
+Three pieces in this repo, and all three are load-bearing:
 
-Until that Worker route exists, the "Open the tool" link on `/tools` 404s.
+1. **`rewrites()` in [next.config.ts](next.config.ts)** maps
+   `/antismashtableconverter/:path*` onto the tool's deployment. This covers the page and its
+   `api/table` endpoint in one rule.
+2. **`skipTrailingSlashRedirect: true`**, also in `next.config.ts`. The tool's page submits to
+   a *relative* `api/table`, so it only resolves correctly from a trailing-slash URL. Next's
+   default behaviour is to redirect `/foo/` to `/foo`, which would break the form.
+3. **[src/proxy.ts](src/proxy.ts)** redirects the bare `/antismashtableconverter` to the
+   trailing-slash form.
+
+Step 3 cannot be a `redirects()` entry in `next.config.ts`: a redirect whose `source` is
+`/antismashtableconverter` matches the slashed form too, so it redirects its own target and
+loops. For the same reason the proxy builds a plain `URL` — `request.nextUrl.clone()`
+re-normalises the pathname and strips the trailing slash straight back off.
+
+To point at a different deployment, change `ANTISMASH_TOOL` at the top of `next.config.ts`.
+
+### Optional: retire the subdomain
+
+`antismashtableconverter.robertsamples.com` still serves the tool directly, so the same page
+is reachable at two URLs. To make the path canonical, set the subdomain to **Redirect to
+Another Domain** in the tool project's Vercel domain settings, pointing at
+`www.robertsamples.com/antismashtableconverter/`.
+
+Note that the tool's own `public/index.html` declares
+`<link rel="canonical" href="https://robertsamples.com/antismashtableconverter/">` — the apex,
+which now 308s to `www`. Worth updating in that repo.
 
 ## Checks after a domain change
 

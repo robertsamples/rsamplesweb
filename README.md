@@ -19,9 +19,12 @@ taken from Crossref; keep new entries in the same style (newest first, `Last, F.
 
 ## The tools page
 
-`/tools` links to `/antismashtableconverter/`, which is **not** served by this app. That path
-is a separate deployment
-([antismashtablewrite](https://github.com/robertsamples/antismashtablewrite)) that a Cloudflare
-Worker mounts under the same domain. The link is therefore dead in local dev and on Vercel
-preview URLs, and only resolves once the Worker route is live. See
-[DEPLOYMENT.md](DEPLOYMENT.md).
+`/tools` links to `/antismashtableconverter/`, which is **not** part of this app. It is a
+rewrite onto a separate deployment
+([antismashtablewrite](https://github.com/robertsamples/antismashtablewrite)), configured in
+[next.config.ts](next.config.ts) and [src/proxy.ts](src/proxy.ts). Because the rewrite targets
+the live deployment, the path works in local dev too.
+
+The trailing slash matters — the tool submits to a relative `api/table`. See
+[DEPLOYMENT.md](DEPLOYMENT.md) for why that needs `skipTrailingSlashRedirect` plus a proxy
+rather than an ordinary redirect.
