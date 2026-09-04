@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Contrast against the paper: ink 8.5:1, muted 4.8:1, link 5.1:1. Deliberately
+     short of the ~13:1 that near-black on white gives, which reads as harsh. */
+  --color-paper: #f4f1e8;
+  --color-ink: #4a443a;
+  --color-muted: #6f6a5e;
+  --color-rule: #e2dbcc;
+  --color-link: #4a6a82;
+  --color-link-rule: #b9c7d1;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-link-rule);
+  }
+
+  a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+}
