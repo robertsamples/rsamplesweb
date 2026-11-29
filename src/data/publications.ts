@@ -14,6 +14,14 @@ export type Publication = {
 /** Ordered newest first. Author lists and identifiers taken from Crossref. */
 export const publications: Publication[] = [
   {
+    authors: ['Lin, M.', 'Luo, M.', 'Chen, Y.', 'Samples, R.', 'Xiao, H.'],
+    title: 'Isolation and characterization of a resveratrol-metabolizing human gut bacterium',
+    venue: 'Journal of Agricultural and Food Chemistry',
+    detail: '74(46), 36313–36324',
+    year: 2026,
+    doi: '10.1021/acs.jafc.6c07112',
+  },
+  {
     authors: [
       'Guillen Matus, D. G.',
       'Koch, E. J.',
