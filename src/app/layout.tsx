@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
 import Footer from '@/components/Footer';
+import { SITE } from '@/data/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://robertsamples.com'),
+  metadataBase: new URL(SITE),
   title: {
     default: 'Robert Samples',
     template: '%s — Robert Samples',

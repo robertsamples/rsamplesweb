@@ -9,6 +9,8 @@ export type Publication = {
   chapter?: boolean;
   year: number;
   doi: string;
+  /** Extra links shown after the DOI, such as the software a paper describes. */
+  links?: { label: string; href: string }[];
 };
 
 /** Ordered newest first. Author lists and identifiers taken from Crossref. */
@@ -160,6 +162,10 @@ export const publications: Publication[] = [
     detail: '95(23), 8770–8779',
     year: 2023,
     doi: '10.1021/acs.analchem.2c04632',
+    links: [
+      { label: 'Software', href: 'https://mpactms.org/' },
+      { label: 'Documentation', href: 'https://docs.mpactms.org/' },
+    ],
   },
   {
     authors: ['Shaffer, J. M. C.', 'Giddings, L.-A.', 'Samples, R. M.', 'Mikucki, J. A.'],

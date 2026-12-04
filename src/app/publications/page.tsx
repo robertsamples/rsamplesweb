@@ -3,6 +3,7 @@ import { publications } from '@/data/publications';
 
 export const metadata: Metadata = {
   title: 'Publications',
+  alternates: { canonical: '/publications' },
 };
 
 const SELF = /^Samples, R/;
@@ -43,6 +44,12 @@ export default function Publications() {
             </p>
             <p className="mt-1 text-sm text-muted">
               <a href={`https://doi.org/${pub.doi}`}>doi:{pub.doi}</a>
+              {pub.links?.map(({ label, href }) => (
+                <span key={href}>
+                  <span className="px-1.5">·</span>
+                  <a href={href}>{label}</a>
+                </span>
+              ))}
             </p>
           </li>
         ))}

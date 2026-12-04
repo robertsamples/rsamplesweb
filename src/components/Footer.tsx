@@ -13,6 +13,8 @@ export default function Footer() {
         </a>
         <span className="px-1.5">·</span>
         <a href="https://github.com/robertsamples">GitHub</a>
+        <span className="px-1.5">·</span>
+        <a href="https://mpactms.org/">MPACT</a>
       </p>
     </footer>
   );

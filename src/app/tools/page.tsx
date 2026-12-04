@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Tools',
+  alternates: { canonical: '/tools' },
 };
 
 export default function Tools() {
@@ -19,6 +20,7 @@ export default function Tools() {
         </p>
         <p>
           <a href="https://mpactms.org/">Open MPACT Web</a> ·{' '}
+          <a href="https://docs.mpactms.org/">Documentation</a> ·{' '}
           <a href="https://github.com/robertsamples/mpactweb">Source</a>
         </p>
       </section>
